@@ -70,6 +70,10 @@ public interface IAtlanAppWorkflow {
     KeywordField ATLAN_APP_WORKFLOW_OWNERSHIP =
             new KeywordField("atlanAppWorkflowOwnership", "atlanAppWorkflowOwnership");
 
+    /** Id of the private link (PrivateLink asset id, the 7-character part of its qualifiedName default/private-link/{id}) this workflow connects through. Empty when the workflow does not use a private link. */
+    KeywordField ATLAN_APP_WORKFLOW_PRIVATE_LINK_ID =
+            new KeywordField("atlanAppWorkflowPrivateLinkId", "atlanAppWorkflowPrivateLinkId");
+
     /** The workflow runs contained within the workflow. */
     RelationField ATLAN_APP_WORKFLOW_RUNS = new RelationField("atlanAppWorkflowRuns");
 
@@ -571,6 +575,9 @@ public interface IAtlanAppWorkflow {
 
     /** Ownership type of the workflow, indicating whether it is managed by Atlan or by a user. */
     AtlanAppWorkflowOwnership getAtlanAppWorkflowOwnership();
+
+    /** Id of the private link (PrivateLink asset id, the 7-character part of its qualifiedName default/private-link/{id}) this workflow connects through. Empty when the workflow does not use a private link. */
+    String getAtlanAppWorkflowPrivateLinkId();
 
     /** The workflow runs contained within the workflow. */
     default SortedSet<IAppWorkflowRun> getAtlanAppWorkflowRuns() {

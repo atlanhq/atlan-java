@@ -135,6 +135,10 @@ public class DataQualityRule extends Asset implements IDataQualityRule, IDataQua
     @Date
     Long dqRuleLatestResultFetchedAt;
 
+    /** Why the latest run errored out, as the source reported it. Set only when ruleLatestResult is "ERROR". */
+    @Attribute
+    String dqRuleLatestRunErrorMessage;
+
     /** Total number of rows that the rule's last run evaluated. */
     @Attribute
     Long dqRuleLatestTotalRowsEvaluated;
