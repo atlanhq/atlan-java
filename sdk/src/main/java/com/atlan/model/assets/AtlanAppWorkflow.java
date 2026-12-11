@@ -99,6 +99,10 @@ public class AtlanAppWorkflow extends Asset
     @Attribute
     AtlanAppWorkflowOwnership atlanAppWorkflowOwnership;
 
+    /** Id of the private link (PrivateLink asset id, the 7-character part of its qualifiedName default/private-link/{id}) this workflow connects through. Empty when the workflow does not use a private link. */
+    @Attribute
+    String atlanAppWorkflowPrivateLinkId;
+
     /** The workflow runs contained within the workflow. */
     @Attribute
     @Singular
