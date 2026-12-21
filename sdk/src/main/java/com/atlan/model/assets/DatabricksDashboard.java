@@ -199,6 +199,11 @@ public class DatabricksDashboard extends Asset
     @Attribute
     String schemaQualifiedName;
 
+    /** SageMaker Unified Studio published assets built from this asset. */
+    @Attribute
+    @Singular
+    SortedSet<ISageMakerUnifiedStudioPublishedAsset> smusLinkedPublishedAssets;
+
     /** Unique name of the context in which the model versions exist, or empty if it does not exist within an AI model context. */
     @Attribute
     String sqlAIModelContextQualifiedName;
