@@ -10,6 +10,7 @@ import lombok.Getter;
 public enum DataQualityResult implements AtlanEnum {
     PASS("PASS"),
     FAIL("FAIL"),
+    ERROR("ERROR"),
     ;
 
     @JsonValue
