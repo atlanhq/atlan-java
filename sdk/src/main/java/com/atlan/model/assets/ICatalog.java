@@ -340,6 +340,12 @@ public interface ICatalog {
             case DatabricksDashboard.TYPE_NAME:
                 ref = DatabricksDashboard.refByQualifiedName(qualifiedName);
                 break;
+            case DatabricksDashboardDimension.TYPE_NAME:
+                ref = DatabricksDashboardDimension.refByQualifiedName(qualifiedName);
+                break;
+            case DatabricksDashboardMeasure.TYPE_NAME:
+                ref = DatabricksDashboardMeasure.refByQualifiedName(qualifiedName);
+                break;
             case DatabricksExternalLocation.TYPE_NAME:
                 ref = DatabricksExternalLocation.refByQualifiedName(qualifiedName);
                 break;
