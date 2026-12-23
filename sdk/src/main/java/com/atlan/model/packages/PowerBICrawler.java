@@ -186,10 +186,11 @@ public class PowerBICrawler extends AbstractCrawler {
         }
 
         /**
-         * Whether to directly attach endorsements as certificates (true), or instead raise these as requests.
+         * Whether to directly attach endorsements as certificates. The connector no longer raises requests,
+         * so false also attaches endorsements as certificates.
          *
-         * @param enabled if true, endorsements will be directly set as certificates on assets, otherwise requests will be raised
-         * @return the builder, set to directly (or not) set certificates on assets for endorsements
+         * @param enabled kept for compatibility: endorsements are set as certificates on assets either way
+         * @return the builder, set to set certificates on assets for endorsements
          */
         public B directEndorsements(boolean enabled) {
             return this._parameter("endorsement-attach-mode", enabled ? "metastore" : "requests");
