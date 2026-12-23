@@ -17,6 +17,7 @@ import com.atlan.model.fields.BooleanField;
 import com.atlan.model.fields.KeywordField;
 import com.atlan.model.fields.NumericField;
 import com.atlan.model.fields.RelationField;
+import com.atlan.model.fields.TextField;
 import com.atlan.model.relations.RelationshipAttributes;
 import com.atlan.model.relations.UniqueAttributes;
 import com.atlan.model.structs.AssetExternalDQMetadata;
@@ -67,6 +68,9 @@ public interface ISSRSReport {
     BooleanField SSRS_REPORT_IS_LINKED_REPORT =
             new BooleanField("ssrsReportIsLinkedReport", "ssrsReportIsLinkedReport");
 
+    /** Texts the report shows outside its visualizations, such as its title, each as static text or as the expression that produces it. */
+    TextField SSRS_REPORT_LAYOUT_TEXTS = new TextField("ssrsReportLayoutTexts", "ssrsReportLayoutTexts");
+
     /** Simple name of the source (parent) report this linked report aliases. */
     KeywordField SSRS_REPORT_LINKED_FROM_REPORT_NAME =
             new KeywordField("ssrsReportLinkedFromReportName", "ssrsReportLinkedFromReportName");
@@ -80,6 +84,9 @@ public interface ISSRSReport {
 
     /** Size of the report. */
     NumericField SSRS_REPORT_SIZE = new NumericField("ssrsReportSize", "ssrsReportSize");
+
+    /** Visualizations contained in the report. */
+    RelationField SSRS_VISUALIZATIONS = new RelationField("ssrsVisualizations");
 
     /** List of groups who administer this asset. (This is only used for certain asset types.) */
     SortedSet<String> getAdminGroups();
@@ -809,10 +816,10 @@ public interface ISSRSReport {
     /** Catalog name associated with this asset in the source system. */
     String getSsrsCatalogName();
 
-    /** Simple name of the DataSet asset that contains this asset. */
+    /** Simple name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     String getSsrsDataSetName();
 
-    /** Unique name of the DataSet asset that contains this asset. */
+    /** Unique name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     String getSsrsDataSetQualifiedName();
 
     /** Data sets contained in the report. */
@@ -859,6 +866,9 @@ public interface ISSRSReport {
     /** Whether this report is a linked report (an alias of a source report). Missing is treated as false. */
     Boolean getSsrsReportIsLinkedReport();
 
+    /** Texts the report shows outside its visualizations, such as its title, each as static text or as the expression that produces it. */
+    SortedSet<String> getSsrsReportLayoutTexts();
+
     /** Simple name of the source (parent) report this linked report aliases. */
     String getSsrsReportLinkedFromReportName();
 
@@ -885,6 +895,17 @@ public interface ISSRSReport {
 
     /** Whether the asset is used in a report. */
     Boolean getSsrsUsedInReports();
+
+    /** Simple name of the Visualization asset that contains this asset. */
+    String getSsrsVisualizationName();
+
+    /** Unique name of the Visualization asset that contains this asset. */
+    String getSsrsVisualizationQualifiedName();
+
+    /** Visualizations contained in the report. */
+    default SortedSet<ISSRSVisualization> getSsrsVisualizations() {
+        return null;
+    }
 
     /** Users who have starred this asset. */
     SortedSet<String> getStarredBy();
