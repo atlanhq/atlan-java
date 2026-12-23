@@ -298,6 +298,24 @@ public interface ICatalog {
             case Cube.TYPE_NAME:
                 ref = Cube.refByQualifiedName(qualifiedName);
                 break;
+            case CubeDevCube.TYPE_NAME:
+                ref = CubeDevCube.refByQualifiedName(qualifiedName);
+                break;
+            case CubeDevDimension.TYPE_NAME:
+                ref = CubeDevDimension.refByQualifiedName(qualifiedName);
+                break;
+            case CubeDevEnvironment.TYPE_NAME:
+                ref = CubeDevEnvironment.refByQualifiedName(qualifiedName);
+                break;
+            case CubeDevMeasure.TYPE_NAME:
+                ref = CubeDevMeasure.refByQualifiedName(qualifiedName);
+                break;
+            case CubeDevSegment.TYPE_NAME:
+                ref = CubeDevSegment.refByQualifiedName(qualifiedName);
+                break;
+            case CubeDevView.TYPE_NAME:
+                ref = CubeDevView.refByQualifiedName(qualifiedName);
+                break;
             case CubeDimension.TYPE_NAME:
                 ref = CubeDimension.refByQualifiedName(qualifiedName);
                 break;
@@ -339,6 +357,12 @@ public interface ICatalog {
                 break;
             case DatabricksDashboard.TYPE_NAME:
                 ref = DatabricksDashboard.refByQualifiedName(qualifiedName);
+                break;
+            case DatabricksDashboardDimension.TYPE_NAME:
+                ref = DatabricksDashboardDimension.refByQualifiedName(qualifiedName);
+                break;
+            case DatabricksDashboardMeasure.TYPE_NAME:
+                ref = DatabricksDashboardMeasure.refByQualifiedName(qualifiedName);
                 break;
             case DatabricksExternalLocation.TYPE_NAME:
                 ref = DatabricksExternalLocation.refByQualifiedName(qualifiedName);
