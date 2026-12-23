@@ -190,6 +190,11 @@ public class FlowDataset extends Asset implements IFlowDataset, ICatalog, IFlow,
     @Singular
     SortedSet<IPartialObject> partialChildObjects;
 
+    /** SageMaker Unified Studio published assets built from this asset. */
+    @Attribute
+    @Singular
+    SortedSet<ISageMakerUnifiedStudioPublishedAsset> smusLinkedPublishedAssets;
+
     /**
      * Builds the minimal object necessary to create a relationship to a FlowDataset, from a potentially
      * more-complete FlowDataset object.
