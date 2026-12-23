@@ -106,11 +106,11 @@ public class SSRSReport extends Asset implements ISSRSReport, ISSRS, IBI, ICatal
     @Attribute
     String ssrsCatalogName;
 
-    /** Simple name of the DataSet asset that contains this asset. */
+    /** Simple name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     @Attribute
     String ssrsDataSetName;
 
-    /** Unique name of the DataSet asset that contains this asset. */
+    /** Unique name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     @Attribute
     String ssrsDataSetQualifiedName;
 
@@ -166,6 +166,11 @@ public class SSRSReport extends Asset implements ISSRSReport, ISSRS, IBI, ICatal
     @Attribute
     Boolean ssrsReportIsLinkedReport;
 
+    /** Texts the report shows outside its visualizations, such as its title, each as static text or as the expression that produces it. */
+    @Attribute
+    @Singular
+    SortedSet<String> ssrsReportLayoutTexts;
+
     /** Simple name of the source (parent) report this linked report aliases. */
     @Attribute
     String ssrsReportLinkedFromReportName;
@@ -201,6 +206,19 @@ public class SSRSReport extends Asset implements ISSRSReport, ISSRS, IBI, ICatal
     /** Whether the asset is used in a report. */
     @Attribute
     Boolean ssrsUsedInReports;
+
+    /** Simple name of the Visualization asset that contains this asset. */
+    @Attribute
+    String ssrsVisualizationName;
+
+    /** Unique name of the Visualization asset that contains this asset. */
+    @Attribute
+    String ssrsVisualizationQualifiedName;
+
+    /** Visualizations contained in the report. */
+    @Attribute
+    @Singular
+    SortedSet<ISSRSVisualization> ssrsVisualizations;
 
     /**
      * Builds the minimal object necessary to create a relationship to a SSRSReport, from a potentially
