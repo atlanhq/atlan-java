@@ -853,13 +853,13 @@ public interface ISSRSDataSet {
     /** Log messages for the data set. */
     String getSsrsDataSetLogMessages();
 
-    /** Simple name of the DataSet asset that contains this asset. */
+    /** Simple name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     String getSsrsDataSetName();
 
     /** Processed SQL for the data set. */
     String getSsrsDataSetProcessedSql();
 
-    /** Unique name of the DataSet asset that contains this asset. */
+    /** Unique name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     String getSsrsDataSetQualifiedName();
 
     /** Query parameters for the data set. */
@@ -913,6 +913,12 @@ public interface ISSRSDataSet {
 
     /** Whether the asset is used in a report. */
     Boolean getSsrsUsedInReports();
+
+    /** Simple name of the Visualization asset that contains this asset. */
+    String getSsrsVisualizationName();
+
+    /** Unique name of the Visualization asset that contains this asset. */
+    String getSsrsVisualizationQualifiedName();
 
     /** Users who have starred this asset. */
     SortedSet<String> getStarredBy();

@@ -45,10 +45,10 @@ public interface ISSRS {
     /** Catalog name associated with this asset in the source system. */
     KeywordField SSRS_CATALOG_NAME = new KeywordField("ssrsCatalogName", "ssrsCatalogName");
 
-    /** Simple name of the DataSet asset that contains this asset. */
+    /** Simple name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     KeywordField SSRS_DATA_SET_NAME = new KeywordField("ssrsDataSetName", "ssrsDataSetName");
 
-    /** Unique name of the DataSet asset that contains this asset. */
+    /** Unique name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     KeywordField SSRS_DATA_SET_QUALIFIED_NAME =
             new KeywordField("ssrsDataSetQualifiedName", "ssrsDataSetQualifiedName");
 
@@ -83,6 +83,13 @@ public interface ISSRS {
 
     /** Whether the asset is used in a report. */
     BooleanField SSRS_USED_IN_REPORTS = new BooleanField("ssrsUsedInReports", "ssrsUsedInReports");
+
+    /** Simple name of the Visualization asset that contains this asset. */
+    KeywordField SSRS_VISUALIZATION_NAME = new KeywordField("ssrsVisualizationName", "ssrsVisualizationName");
+
+    /** Unique name of the Visualization asset that contains this asset. */
+    KeywordField SSRS_VISUALIZATION_QUALIFIED_NAME =
+            new KeywordField("ssrsVisualizationQualifiedName", "ssrsVisualizationQualifiedName");
 
     /** List of groups who administer this asset. (This is only used for certain asset types.) */
     SortedSet<String> getAdminGroups();
@@ -812,10 +819,10 @@ public interface ISSRS {
     /** Catalog name associated with this asset in the source system. */
     String getSsrsCatalogName();
 
-    /** Simple name of the DataSet asset that contains this asset. */
+    /** Simple name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     String getSsrsDataSetName();
 
-    /** Unique name of the DataSet asset that contains this asset. */
+    /** Unique name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     String getSsrsDataSetQualifiedName();
 
     /** Ordered array of folder assets with qualified name and name representing the complete folder hierarchy path for this asset, from immediate parent to root folder. */
@@ -847,6 +854,12 @@ public interface ISSRS {
 
     /** Whether the asset is used in a report. */
     Boolean getSsrsUsedInReports();
+
+    /** Simple name of the Visualization asset that contains this asset. */
+    String getSsrsVisualizationName();
+
+    /** Unique name of the Visualization asset that contains this asset. */
+    String getSsrsVisualizationQualifiedName();
 
     /** Users who have starred this asset. */
     SortedSet<String> getStarredBy();

@@ -74,6 +74,8 @@ public class SSRSFieldTest {
             .ssrsReportName("String0")
             .ssrsDataSetQualifiedName("String0")
             .ssrsDataSetName("String0")
+            .ssrsVisualizationQualifiedName("String0")
+            .ssrsVisualizationName("String0")
             .catalogDatasetGuid("String0")
             .name("String0")
             .displayName("String0")
