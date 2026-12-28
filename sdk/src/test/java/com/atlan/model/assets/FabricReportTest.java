@@ -1144,6 +1144,8 @@ public class FabricReportTest {
             .addAssetAiAlias("String1")
             .assetHasAiReadme(true)
             .fabricWorkspace(FabricWorkspace.refByGuid("705d96f4-bdb6-4792-8dfe-8dc4ca3d2c23"))
+            .fabricApp(FabricApp.refByGuid("705d96f4-bdb6-4792-8dfe-8dc4ca3d2c23"))
+            .fabricApp(FabricApp.refByQualifiedName("default/snowflake/1234567890/test/qualifiedName"))
             .fabricPage(FabricPage.refByGuid("705d96f4-bdb6-4792-8dfe-8dc4ca3d2c23"))
             .fabricPage(FabricPage.refByQualifiedName("default/snowflake/1234567890/test/qualifiedName"))
             .assignedTerm(GlossaryTerm.refByGuid("705d96f4-bdb6-4792-8dfe-8dc4ca3d2c23"))

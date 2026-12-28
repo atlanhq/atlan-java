@@ -110,11 +110,11 @@ public class SSRSField extends Asset implements ISSRSField, ISSRS, IBI, ICatalog
     @Attribute
     ISSRSDataSet ssrsDataSet;
 
-    /** Simple name of the DataSet asset that contains this asset. */
+    /** Simple name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     @Attribute
     String ssrsDataSetName;
 
-    /** Unique name of the DataSet asset that contains this asset. */
+    /** Unique name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     @Attribute
     String ssrsDataSetQualifiedName;
 
@@ -207,6 +207,14 @@ public class SSRSField extends Asset implements ISSRSField, ISSRS, IBI, ICatalog
     /** Whether the asset is used in a report. */
     @Attribute
     Boolean ssrsUsedInReports;
+
+    /** Simple name of the Visualization asset that contains this asset. */
+    @Attribute
+    String ssrsVisualizationName;
+
+    /** Unique name of the Visualization asset that contains this asset. */
+    @Attribute
+    String ssrsVisualizationQualifiedName;
 
     /**
      * Builds the minimal object necessary to create a relationship to a SSRSField, from a potentially

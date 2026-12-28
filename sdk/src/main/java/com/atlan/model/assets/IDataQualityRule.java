@@ -107,6 +107,10 @@ public interface IDataQualityRule {
     NumericField DQ_RULE_LATEST_RESULT_FETCHED_AT =
             new NumericField("dqRuleLatestResultFetchedAt", "dqRuleLatestResultFetchedAt");
 
+    /** Why the latest run errored out, as the source reported it. Set only when ruleLatestResult is "ERROR". */
+    KeywordField DQ_RULE_LATEST_RUN_ERROR_MESSAGE =
+            new KeywordField("dqRuleLatestRunErrorMessage", "dqRuleLatestRunErrorMessage");
+
     /** Total number of rows that the rule's last run evaluated. */
     NumericField DQ_RULE_LATEST_TOTAL_ROWS_EVALUATED =
             new NumericField("dqRuleLatestTotalRowsEvaluated", "dqRuleLatestTotalRowsEvaluated");
@@ -712,6 +716,9 @@ public interface IDataQualityRule {
 
     /** Time (epoch) at which the latest rule result was fetched. */
     Long getDqRuleLatestResultFetchedAt();
+
+    /** Why the latest run errored out, as the source reported it. Set only when ruleLatestResult is "ERROR". */
+    String getDqRuleLatestRunErrorMessage();
 
     /** Total number of rows that the rule's last run evaluated. */
     Long getDqRuleLatestTotalRowsEvaluated();

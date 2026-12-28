@@ -53,6 +53,9 @@ public interface ISageMakerUnifiedStudioPublishedAsset {
     NumericField SMUS_PUBLISHED_ASSET_SUBSCRIPTIONS_COUNT =
             new NumericField("smusPublishedAssetSubscriptionsCount", "smusPublishedAssetSubscriptionsCount");
 
+    /** Source assets (such as Snowflake or Glue tables) that this published asset is built from. */
+    RelationField SMUS_SOURCE_ASSETS = new RelationField("smusSourceAssets");
+
     /** Subscribed assets associated with this published asset. */
     RelationField SMUS_SUBSCRIBED_ASSETS = new RelationField("smusSubscribedAssets");
 
@@ -758,6 +761,11 @@ public interface ISageMakerUnifiedStudioPublishedAsset {
 
     /** Number of subscriptions for the published asset. */
     Long getSmusPublishedAssetSubscriptionsCount();
+
+    /** Source assets (such as Snowflake or Glue tables) that this published asset is built from. */
+    default SortedSet<ICatalog> getSmusSourceAssets() {
+        return null;
+    }
 
     /** Subscribed assets associated with this published asset. */
     default SortedSet<ISageMakerUnifiedStudioSubscribedAsset> getSmusSubscribedAssets() {

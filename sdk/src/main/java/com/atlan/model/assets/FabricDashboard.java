@@ -52,6 +52,11 @@ public class FabricDashboard extends Asset implements IFabricDashboard, IFabric,
     @Attribute
     String catalogDatasetGuid;
 
+    /** Apps that include this dashboard. */
+    @Attribute
+    @Singular
+    SortedSet<IFabricApp> fabricApps;
+
     /** Number of columns in this asset. */
     @Attribute
     Integer fabricColumnCount;

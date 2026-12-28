@@ -41,6 +41,9 @@ public interface IFabricDashboard {
 
     public static final String TYPE_NAME = "FabricDashboard";
 
+    /** Apps that include this dashboard. */
+    RelationField FABRIC_APPS = new RelationField("fabricApps");
+
     /** Workspace containing the dashboard. */
     RelationField FABRIC_WORKSPACE = new RelationField("fabricWorkspace");
 
@@ -540,6 +543,11 @@ public interface IFabricDashboard {
 
     /** Rules where this dataset is referenced. */
     default SortedSet<IDataQualityRule> getDqReferenceDatasetRules() {
+        return null;
+    }
+
+    /** Apps that include this dashboard. */
+    default SortedSet<IFabricApp> getFabricApps() {
         return null;
     }
 

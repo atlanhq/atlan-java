@@ -41,6 +41,9 @@ public interface IFabricReport {
 
     public static final String TYPE_NAME = "FabricReport";
 
+    /** Apps that include this report. */
+    RelationField FABRIC_APPS = new RelationField("fabricApps");
+
     /** Individual pages contained in the report. */
     RelationField FABRIC_PAGES = new RelationField("fabricPages");
 
@@ -543,6 +546,11 @@ public interface IFabricReport {
 
     /** Rules where this dataset is referenced. */
     default SortedSet<IDataQualityRule> getDqReferenceDatasetRules() {
+        return null;
+    }
+
+    /** Apps that include this report. */
+    default SortedSet<IFabricApp> getFabricApps() {
         return null;
     }
 
