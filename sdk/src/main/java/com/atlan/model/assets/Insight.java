@@ -102,6 +102,11 @@ public class Insight extends Asset implements IInsight, ICatalog, IAsset, IRefer
     @Singular
     SortedSet<IPartialObject> partialChildObjects;
 
+    /** SageMaker Unified Studio published assets built from this asset. */
+    @Attribute
+    @Singular
+    SortedSet<ISageMakerUnifiedStudioPublishedAsset> smusLinkedPublishedAssets;
+
     /**
      * Builds the minimal object necessary to create a relationship to a Insight, from a potentially
      * more-complete Insight object.

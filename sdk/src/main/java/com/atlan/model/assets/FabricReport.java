@@ -52,6 +52,11 @@ public class FabricReport extends Asset implements IFabricReport, IFabric, IBI, 
     @Attribute
     String catalogDatasetGuid;
 
+    /** Apps that include this report. */
+    @Attribute
+    @Singular
+    SortedSet<IFabricApp> fabricApps;
+
     /** Number of columns in this asset. */
     @Attribute
     Integer fabricColumnCount;

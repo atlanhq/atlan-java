@@ -52,6 +52,11 @@ public class FabricWorkspace extends Asset implements IFabricWorkspace, IFabric,
     @Attribute
     String catalogDatasetGuid;
 
+    /** Individual apps contained in the workspace. */
+    @Attribute
+    @Singular
+    SortedSet<IFabricApp> fabricApps;
+
     /** Number of columns in this asset. */
     @Attribute
     Integer fabricColumnCount;

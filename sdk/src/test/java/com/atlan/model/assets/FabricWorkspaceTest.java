@@ -1147,6 +1147,8 @@ public class FabricWorkspaceTest {
             .fabricDatabase(Database.refByQualifiedName("default/snowflake/1234567890/test/qualifiedName"))
             .fabricDashboard(FabricDashboard.refByGuid("705d96f4-bdb6-4792-8dfe-8dc4ca3d2c23"))
             .fabricDashboard(FabricDashboard.refByQualifiedName("default/snowflake/1234567890/test/qualifiedName"))
+            .fabricApp(FabricApp.refByGuid("705d96f4-bdb6-4792-8dfe-8dc4ca3d2c23"))
+            .fabricApp(FabricApp.refByQualifiedName("default/snowflake/1234567890/test/qualifiedName"))
             .fabricDataflow(FabricDataflow.refByGuid("705d96f4-bdb6-4792-8dfe-8dc4ca3d2c23"))
             .fabricDataflow(FabricDataflow.refByQualifiedName("default/snowflake/1234567890/test/qualifiedName"))
             .fabricDataPipeline(FabricDataPipeline.refByGuid("705d96f4-bdb6-4792-8dfe-8dc4ca3d2c23"))

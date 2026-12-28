@@ -70,6 +70,11 @@ public class DatabricksDashboard extends Asset
     @Attribute
     String databaseQualifiedName;
 
+    /** Dimensions contained within the dashboard. */
+    @Attribute
+    @Singular
+    SortedSet<IDatabricksDashboardDimension> databricksDashboardDimensions;
+
     /** Entity tag used as a change token for the dashboard. */
     @Attribute
     String databricksDashboardEtag;
@@ -81,6 +86,11 @@ public class DatabricksDashboard extends Asset
     /** Lifecycle state of the dashboard. */
     @Attribute
     DatabricksDashboardLifecycleState databricksDashboardLifecycleState;
+
+    /** Measures contained within the dashboard. */
+    @Attribute
+    @Singular
+    SortedSet<IDatabricksDashboardMeasure> databricksDashboardMeasures;
 
     /** Workspace path of the dashboard asset, including its file name. The parent folder path can be derived by dropping the last path segment. */
     @Attribute
@@ -198,6 +208,11 @@ public class DatabricksDashboard extends Asset
     /** Unique name of the schema in which this SQL asset exists, or empty if it does not exist within a schema. */
     @Attribute
     String schemaQualifiedName;
+
+    /** SageMaker Unified Studio published assets built from this asset. */
+    @Attribute
+    @Singular
+    SortedSet<ISageMakerUnifiedStudioPublishedAsset> smusLinkedPublishedAssets;
 
     /** Unique name of the context in which the model versions exist, or empty if it does not exist within an AI model context. */
     @Attribute
