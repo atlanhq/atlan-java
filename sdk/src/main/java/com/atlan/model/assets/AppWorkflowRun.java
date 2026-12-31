@@ -94,6 +94,10 @@ public class AppWorkflowRun extends Asset implements IAppWorkflowRun, ICatalog, 
     @Attribute
     AtlanAppErrorHandling appWorkflowRunErrorHandling;
 
+    /** ID of the identity this run acted as: a user's ID, or the client ID of a shared identity such as app-system-identity. Empty when no identity was recorded. */
+    @Attribute
+    String appWorkflowRunIdentityId;
+
     /** Whether the workflow run is a test run. */
     @Attribute
     Boolean appWorkflowRunIsTestRun;

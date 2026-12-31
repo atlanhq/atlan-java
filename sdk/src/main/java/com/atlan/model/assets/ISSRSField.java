@@ -818,10 +818,10 @@ public interface ISSRSField {
         return null;
     }
 
-    /** Simple name of the DataSet asset that contains this asset. */
+    /** Simple name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     String getSsrsDataSetName();
 
-    /** Unique name of the DataSet asset that contains this asset. */
+    /** Unique name of the DataSet asset that contains this asset, or that this asset reads its data from. */
     String getSsrsDataSetQualifiedName();
 
     /** Whether the field is calculated. */
@@ -889,6 +889,12 @@ public interface ISSRSField {
 
     /** Whether the asset is used in a report. */
     Boolean getSsrsUsedInReports();
+
+    /** Simple name of the Visualization asset that contains this asset. */
+    String getSsrsVisualizationName();
+
+    /** Unique name of the Visualization asset that contains this asset. */
+    String getSsrsVisualizationQualifiedName();
 
     /** Users who have starred this asset. */
     SortedSet<String> getStarredBy();

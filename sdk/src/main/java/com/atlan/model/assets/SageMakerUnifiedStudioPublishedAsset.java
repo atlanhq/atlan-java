@@ -170,6 +170,11 @@ public class SageMakerUnifiedStudioPublishedAsset extends Asset
     @Attribute
     Long smusPublishedAssetSubscriptionsCount;
 
+    /** Source assets (such as Snowflake or Glue tables) that this published asset is built from. */
+    @Attribute
+    @Singular
+    SortedSet<ICatalog> smusSourceAssets;
+
     /** Subscribed assets associated with this published asset. */
     @Attribute
     @Singular

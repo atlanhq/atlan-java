@@ -85,6 +85,9 @@ public interface IPrivateLink {
     /** Human-readable detail about the current status, such as the reason for a failure. */
     KeywordField PRIVATE_LINK_STATUS_MESSAGE = new KeywordField("privateLinkStatusMessage", "privateLinkStatusMessage");
 
+    /** JSON object of the time (epoch, in milliseconds) at which each progress step of this private link finished, keyed by step: requested, setUp, accepted, dns, ready or failed. A step with no time has not finished, or finished before step times were kept. */
+    KeywordField PRIVATE_LINK_STEP_TIMES = new KeywordField("privateLinkStepTimes", "privateLinkStepTimes");
+
     /** JSON state of the setup wizard (path, version, step and answers), as saved by the frontend. */
     KeywordField PRIVATE_LINK_WIZARD_STATE = new KeywordField("privateLinkWizardState", "privateLinkWizardState");
 
@@ -714,6 +717,9 @@ public interface IPrivateLink {
 
     /** Human-readable detail about the current status, such as the reason for a failure. */
     String getPrivateLinkStatusMessage();
+
+    /** JSON object of the time (epoch, in milliseconds) at which each progress step of this private link finished, keyed by step: requested, setUp, accepted, dns, ready or failed. A step with no time has not finished, or finished before step times were kept. */
+    String getPrivateLinkStepTimes();
 
     /** JSON state of the setup wizard (path, version, step and answers), as saved by the frontend. */
     String getPrivateLinkWizardState();

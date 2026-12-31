@@ -16,6 +16,7 @@ import com.atlan.model.enums.DatabricksDashboardLifecycleState;
 import com.atlan.model.enums.SourceCostUnitType;
 import com.atlan.model.fields.BooleanField;
 import com.atlan.model.fields.KeywordField;
+import com.atlan.model.fields.RelationField;
 import com.atlan.model.relations.RelationshipAttributes;
 import com.atlan.model.relations.UniqueAttributes;
 import com.atlan.model.structs.AssetExternalDQMetadata;
@@ -43,6 +44,9 @@ public interface IDatabricksDashboard {
 
     public static final String TYPE_NAME = "DatabricksDashboard";
 
+    /** Dimensions contained within the dashboard. */
+    RelationField DATABRICKS_DASHBOARD_DIMENSIONS = new RelationField("databricksDashboardDimensions");
+
     /** Entity tag used as a change token for the dashboard. */
     KeywordField DATABRICKS_DASHBOARD_ETAG = new KeywordField("databricksDashboardEtag", "databricksDashboardEtag");
 
@@ -53,6 +57,9 @@ public interface IDatabricksDashboard {
     /** Lifecycle state of the dashboard. */
     KeywordField DATABRICKS_DASHBOARD_LIFECYCLE_STATE =
             new KeywordField("databricksDashboardLifecycleState", "databricksDashboardLifecycleState");
+
+    /** Measures contained within the dashboard. */
+    RelationField DATABRICKS_DASHBOARD_MEASURES = new RelationField("databricksDashboardMeasures");
 
     /** Workspace path of the dashboard asset, including its file name. The parent folder path can be derived by dropping the last path segment. */
     KeywordField DATABRICKS_DASHBOARD_PATH = new KeywordField("databricksDashboardPath", "databricksDashboardPath");
@@ -554,6 +561,11 @@ public interface IDatabricksDashboard {
     /** Unique name of the database in which this SQL asset exists, or empty if it does not exist within a database. */
     String getDatabaseQualifiedName();
 
+    /** Dimensions contained within the dashboard. */
+    default SortedSet<IDatabricksDashboardDimension> getDatabricksDashboardDimensions() {
+        return null;
+    }
+
     /** Entity tag used as a change token for the dashboard. */
     String getDatabricksDashboardEtag();
 
@@ -562,6 +574,11 @@ public interface IDatabricksDashboard {
 
     /** Lifecycle state of the dashboard. */
     DatabricksDashboardLifecycleState getDatabricksDashboardLifecycleState();
+
+    /** Measures contained within the dashboard. */
+    default SortedSet<IDatabricksDashboardMeasure> getDatabricksDashboardMeasures() {
+        return null;
+    }
 
     /** Workspace path of the dashboard asset, including its file name. The parent folder path can be derived by dropping the last path segment. */
     String getDatabricksDashboardPath();
