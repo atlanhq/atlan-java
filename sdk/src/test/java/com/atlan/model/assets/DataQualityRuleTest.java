@@ -1153,6 +1153,7 @@ public class DataQualityRuleTest {
             .dqRuleSourceSyncRawError("String0")
             .dqRuleSourceSyncedAt(123456789L)
             .dqRuleLatestResult(DataQualityResult.PASS)
+            .dqRuleLatestRunErrorMessage("String0")
             .dqRuleLatestResultComputedAt(123456789L)
             .dqRuleLatestResultFetchedAt(123456789L)
             .dqRuleLatestMetricValue("String0")

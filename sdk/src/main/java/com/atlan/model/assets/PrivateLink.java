@@ -106,6 +106,10 @@ public class PrivateLink extends Asset implements IPrivateLink, IAsset, IReferen
     @Attribute
     String privateLinkStatusMessage;
 
+    /** JSON object of the time (epoch, in milliseconds) at which each progress step of this private link finished, keyed by step: requested, setUp, accepted, dns, ready or failed. A step with no time has not finished, or finished before step times were kept. */
+    @Attribute
+    String privateLinkStepTimes;
+
     /** JSON state of the setup wizard (path, version, step and answers), as saved by the frontend. */
     @Attribute
     String privateLinkWizardState;

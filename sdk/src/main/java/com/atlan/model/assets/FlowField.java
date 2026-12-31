@@ -181,6 +181,11 @@ public class FlowField extends Asset implements IFlowField, ICatalog, IFlow, IAs
     @Singular
     SortedSet<IPartialObject> partialChildObjects;
 
+    /** SageMaker Unified Studio published assets built from this asset. */
+    @Attribute
+    @Singular
+    SortedSet<ISageMakerUnifiedStudioPublishedAsset> smusLinkedPublishedAssets;
+
     /**
      * Builds the minimal object necessary to create a relationship to a FlowField, from a potentially
      * more-complete FlowField object.

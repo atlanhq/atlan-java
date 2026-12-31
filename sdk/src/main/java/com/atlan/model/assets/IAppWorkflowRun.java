@@ -87,6 +87,10 @@ public interface IAppWorkflowRun {
     KeywordField APP_WORKFLOW_RUN_ERROR_HANDLING =
             new KeywordField("appWorkflowRunErrorHandling", "appWorkflowRunErrorHandling");
 
+    /** ID of the identity this run acted as: a user's ID, or the client ID of a shared identity such as app-system-identity. Empty when no identity was recorded. */
+    KeywordField APP_WORKFLOW_RUN_IDENTITY_ID =
+            new KeywordField("appWorkflowRunIdentityId", "appWorkflowRunIdentityId");
+
     /** Whether the workflow run is a test run. */
     BooleanField APP_WORKFLOW_RUN_IS_TEST_RUN = new BooleanField("appWorkflowRunIsTestRun", "appWorkflowRunIsTestRun");
 
@@ -180,6 +184,9 @@ public interface IAppWorkflowRun {
 
     /** Error handling strategy for the workflow run. */
     AtlanAppErrorHandling getAppWorkflowRunErrorHandling();
+
+    /** ID of the identity this run acted as: a user's ID, or the client ID of a shared identity such as app-system-identity. Empty when no identity was recorded. */
+    String getAppWorkflowRunIdentityId();
 
     /** Whether the workflow run is a test run. */
     Boolean getAppWorkflowRunIsTestRun();
